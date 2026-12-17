@@ -9,6 +9,21 @@ used in this context as informational and for personal use only.
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/c8c5ddfb-69b9-4f0c-a33e-221d333e9e5c/deploy-status)](https://app.netlify.com/sites/circlebracket/deploys)
 
+## Dependabot Auto-merge
+
+Dependabot pull requests targeting `main`, including major updates, are approved
+automatically and marked for auto-merge. To ensure they merge only after CI passes,
+configure the following repository settings:
+
+- Enable **Allow auto-merge** under Settings > General.
+- Enable **Allow GitHub Actions to create and approve pull requests** under
+  Settings > Actions > General > Workflow permissions.
+- Require the CI `test` and `browser` status checks in the `main` branch protection
+  rule or ruleset. Without required checks, auto-merge can merge immediately.
+
+The auto-merge workflow uses `pull_request_target` with write permissions; do not
+check out or execute pull request code in that workflow.
+
 ## How the Bracket Rendering Works
 
 The circular bracket visualization (`src/js/bracket.js`) uses HTML5 Canvas and polar coordinates to draw the tournament as concentric rings. Here's the rendering flow:
