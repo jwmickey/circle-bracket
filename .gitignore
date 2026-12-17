@@ -9,3 +9,5 @@ cypress.env.json
 .env
 .idea
 /coverage
+/playwright-report
+/test-results

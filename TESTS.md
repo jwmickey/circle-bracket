@@ -152,6 +152,40 @@ These warnings are **expected and validate proper functionality** - they confirm
 
 ## Test Execution
 
+### Browser and Visual Regression Tests
+
+The Playwright suite renders six completed historical brackets in Chromium, checks
+their canvas screenshots, opens championship game details, and switches years.
+It uses the checked-in season data and logos rather than the live bracket service.
+The existing Jest tests remain separate.
+
+The canonical screenshot environment is the Linux/amd64 Playwright image used
+by CI. Docker can run the same environment locally without replacing the host
+`node_modules`:
+
+```bash
+npm run test:e2e:docker
+```
+
+Docker must be running; Apple Silicon machines also need amd64 emulation.
+On failure, inspect `playwright-report/` and `test-results/` for the report,
+screenshots, and traces. CI uploads these directories when the browser job fails.
+
+When an intentional rendering change requires new baselines, run:
+
+```bash
+docker run --rm --platform linux/amd64 --ipc=host \
+  -v "$PWD:/work" --mount type=volume,destination=/work/node_modules \
+  -w /work mcr.microsoft.com/playwright:v1.66.0-noble \
+  sh -c 'npm ci && npm run build && npm run test:e2e -- --update-snapshots'
+```
+
+Review the changes in `e2e/__screenshots__/`, then run the normal command again
+before committing the images. Keep the image tag in the npm script, this command,
+and CI aligned with the pinned `@playwright/test` version.
+Running Playwright directly on another operating system is useful for debugging,
+but its screenshots may differ from the canonical Linux baselines.
+
 ### Running All Tests
 ```bash
 npm test
